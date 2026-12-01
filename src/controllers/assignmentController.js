@@ -13,7 +13,7 @@ exports.downloadAttachment = async (req, res, next) => {
       .query('SELECT attachment_path, attachment_name FROM Assignments WHERE id = @id');
     const assignment = result.recordset[0];
     if (!assignment) return res.status(404).send('Không tìm thấy đề bài.');
-    const file = resolveUploadFile(assignment.attachment_path, 'assignments');
+    const file = resolveUploadFile(path.basename(assignment.attachment_path), 'assignments');
     if (!file) return res.status(404).send('File đề bài không còn tồn tại.');
     res.attachment(assignment.attachment_name);
     return res.sendFile(file);
